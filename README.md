@@ -6,7 +6,7 @@ _Ping Pong Ball Display_
 ![Arm Band](image_6.png)
 _LED matrix armband_
 
-In this guide you will learn how to make a smol portable LED gadget. This could be a bracelet, a pendant, or any other form-factor you want!
+In this guide you will learn how to make a portable LED gadget. This could be a bracelet, a pendant, a backpack, a costume or any other form-factor you want!
 
 ## Tools
 
@@ -27,9 +27,9 @@ In this guide you will learn how to make a smol portable LED gadget. This could 
 
 The point of this step is for you to have a clear vision of what you want to make. Every good project begins with a good idea, so try to let loose and think of something out of the box!
 
-The coolness factor of this project will majorly depend on CAD, since the electronics will be really simple, you should try coming up with a cool exterior design.
+The coolness of this project will majorly depend on your exterior design, since the electronics will be really simple.
 
-One of the most important aspects when working with LEDs is how you diffuse them, because bare LEDs are pretty ugly. You could use ping pong balls, a transparent 3D print, or fabric, the possibilities are endless!!
+One of the most important aspects when working with LEDs is how you diffuse them, because bare LEDs are pretty ugly. You could use ping pong balls, a transparent 3D print, plexy glass, or fabric, etc. The possibilities are endless!!
 
 ## Choose your battery
 
@@ -49,30 +49,32 @@ You'll need some kind of CAD program for this step, I recommend FreeCAD, it's op
 
 This guide will use FreeCAD since it work on all platforms and I like it.
 
-This won't be a step-by-step guide on how to create your gadget, since there's no standard format for this kind of project. Instead i'll share some tips and tricks!
+This won't be a step-by-step guide on how to create your gadget, since there's no standard format for this kind of project. Instead i'll share some tips and tricks on some of the common parts that all projects will need!
+
+If you ever find yourself stuck or don't know how to get started google has the answer 99% of the time! And in the remaining 1% you should as on Slack in one of the following channels: `#hardware`, `#uplink`. There is also a pretty good resource collection that can be found [here](https://codex.hackclub.com/design/)
 
 ## Mounting the XIAO
 
-For this special task we'll use a magical substance called _**GLUE**_. Hot glue is a great choice here, since it's quite easy to remove from the XIAO and 3D prints. If you don't have a got glue gun, you can use any other type of glue, but it will be harder to remove. If you don't have any glue on hand, we'll send you some! Blu Tack is another good option, this is really easy to remove, but doesn't keep stuff in place that well.
+For this special task we'll use a magical substance called _**GLUE**_. Hot glue is a great choice here, since it's quite easy to remove from the XIAO and 3D prints. If you don't have a hot glue gun, you can use any other type of glue, but it will be harder to remove later. If you don't have any glue on hand, we'll send you some! Blu Tack is another good option, this is really easy to remove, but doesn't keep stuff in place that well.
 
 This is my general way of designing a place for a XIAO in a gadget: 
 - The XIAO should be upside down, so we can access the battery charging pads on the bottom (the two rectangular ones). 
-- The gadget should have a slightly oversize cutout for the USB port of the XIAO
-- Preferably there is a wall behind the XIAO, so when a usb cable is plugged in the wall stops it from moving back
+- The gadget should have a slightly oversized cutout for the USB port of the XIAO
+- Preferably there is a wall behind the XIAO, so when a USB cable is plugged in, the wall stops it from moving back
 
-You would put some glue below the XIAO to keep it in place. If you want you can try to make this a snap fit with the right back wall spacing and not use any glue at all, but that's kinda tricky.
+You would put a dab of glue below the XIAO just to keep it in place. If you want you can try to make this a snap fit with the right back wall spacing and not use any glue at all, but that's kinda tricky.
 
 ![xiao mount general view](image.png)
 ![xiao mount side view](image_1.png)
 ![xiao mount font view](image_2.png)
 
-To design this i first grabbed the `.step` model of the XIAO from the SEEED website and imported that into my FreeCAD project. Then, I created a new part in the `Part Design` workbench and created a `Sub-Shape Binder` of the XIAO inside my new part so I can reference it in my sketches. I based the whole model around the XIAO and mounted all the sketches to one of the faces of the XIAO or my geometry.
+To design this i first grabbed the `.step` model of the XIAO from the [SEEED website](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#resources) and imported that into my FreeCAD project. Then, I created a new part in the `Part Design` workbench and created a `Sub-Shape Binder` of the XIAO inside my new part so I can reference it in my sketches.
 
-I encourage you to come up with different mounting styles!
+I encourage you to come up with different mounting styles! For example you could just use a bunch of glue, and just skip the back wall, but make the XIAO permanently attached (I don't recommend this!!)
 
 ## Mounting the LEDs
 
-The LED strip has a sticky backing on it which allows you to easily mount it in groves. Alternatively you could cut up the strip into individual LEDs, and making a custom pattern with them.
+The LED strip has a sticky backing which allows you to easily mount it in groves. Alternatively you could cut up the strip into individual LEDs, and making a custom pattern with them.
 
 You can also remove the backing, and expose pads on the bottom of the LED strip, this way you can revers mount them.
 
@@ -80,7 +82,7 @@ You can also remove the backing, and expose pads on the bottom of the LED strip,
 _Here is an example of the groves_
 
 ![LED cut up example](image_4.png)
-_Here is an example of the cut up individual LEDs_
+_Here is an example of the cut up reverse mount individual LEDs_
 
 ## Mounting the Battery
 
