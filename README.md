@@ -45,9 +45,9 @@ The XIAO steps down the voltage of the battery to 3.3V, which is technically way
 
 ## Let's get designing!!
 
-You'll need some kind of CAD program for this step, I recommend FreeCAD, it's open source and works well on all platforms, but you could also use Onshape for an in-browser experience, or Fusion for a more polished but locked-down experience (get the student license for free). 
+You'll need some kind of CAD program for this step. I recommend FreeCAD, since it's open source and works well on all platforms. You could also use Onshape for an in-browser experience, or Fusion for a more polished but locked-down experience (get the student license for free). 
 
-This guide will use FreeCAD since it works on all platforms and I like it.
+This guide will use FreeCAD for the reasons mentioned above, and I also like it.
 
 This won't be a step-by-step guide on how to create your gadget, since there's no standard format for this kind of project. Instead, I'll share some tips and tricks on some of the common parts that all projects will need!
 
@@ -62,7 +62,7 @@ This is my general way of designing a place for a XIAO in a gadget:
 - The gadget should have a slightly oversized cutout for the USB port of the XIAO.
 - Preferably there is a wall behind the XIAO, so when a USB cable is plugged in, the wall stops it from moving back.
 
-You would put a dab of glue below the XIAO just to keep it in place. If you want, you can try to make this a snap fit with the right back wall spacing and not use any glue at all, but that's kinda tricky.
+Put a dab of glue below the XIAO just to keep it in place. You can also skip the glue by spacing the back wall so the XIAO just snaps in, but this is kinda hard to do right on the first try.
 
 ![XIAO mount general view](image.png)
 ![XIAO mount side view](image_1.png)
@@ -70,7 +70,7 @@ You would put a dab of glue below the XIAO just to keep it in place. If you want
 
 To design this, I first grabbed the `.step` model of the XIAO from the [Seeed website](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#resources) and imported that into my FreeCAD project. Then, I created a new part in the `Part Design` workbench and created a `Sub-Shape Binder` of the XIAO inside my new part so I can reference it in my sketches.
 
-I encourage you to come up with different mounting styles! For example, you could just use a bunch of glue, and just skip the back wall, but make the XIAO permanently attached (I don't recommend this!!).
+I encourage you to come up with different mounting styles! For example, you could use a bunch of glue, and skip the back wall, but make the XIAO permanently attached (I don't recommend this!!).
 
 ## Mounting the LEDs
 
@@ -100,7 +100,7 @@ You most likely want to have multiple LED strip segments connected together. You
 
 You will have to cut wires to the right length and then strip them to expose some copper that you can solder to.
 
-You have to pay attention to the arrows on the strip, which indicate the direction of the strip. The arrows always have to point in the same direction across segments.
+You have to pay attention to the arrows on the strip, which indicate the direction of the data flowing through strip. The arrows always have to point in the same direction across segments and away from the XIAO.
 
 ![wires connecting segments](image_9.png)
 
@@ -110,7 +110,7 @@ As you can see, this can get quite messy. But don't worry, we will hide this wit
 
 You could design a snap-fit cover, which doesn't need any mounting hardware, or design a cover with some screws and heat-set inserts. The snap fit is a bit harder to design, but you will have 0 screws visible. On the other hand, screws and heat-set inserts are a bit more robust, but much more expensive.
 
-I suggest you look into both, how to design with these concepts, and what your gadget needs.
+I suggest you look into how to design both of types of covers, and choose based on what your gadget needs.
 
 Don't let yourself be limited by the options I listed. You could use zip-ties, string, etc.
 
