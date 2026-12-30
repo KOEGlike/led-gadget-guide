@@ -43,6 +43,8 @@ This is a really simple circuit: we have to solder the leads of the battery to t
 
 The XIAO steps down the voltage of the battery to 3.3V, which is technically way lower than the 5V that the LED strip is rated for, but it still works great!
 
+For a USB power bank, you don't need to solder anything and just plug in the output of the power bank into the USB-C port of the XIAO.
+
 ## Let's get designing!!
 
 You'll need some kind of CAD program for this step. I recommend FreeCAD, since it's open source and works well on all platforms. You could also use Onshape for an in-browser experience, or Fusion for a more polished but locked-down experience (get the student license for free). 
