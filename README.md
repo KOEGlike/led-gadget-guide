@@ -1,6 +1,10 @@
 # LED Gadget Guide
 
-**Image goes here**
+![Ping Pong Display](image_5.png)
+_Ping Pong Ball Display_
+
+![Arm Band](image_6.png)
+_LED matrix armband_
 
 In this guide you will learn how to make a smol portable LED gadget. This could be a bracelet, a pendant, or any other form-factor you want!
 
@@ -9,13 +13,15 @@ In this guide you will learn how to make a smol portable LED gadget. This could 
 - A decent soldering iron
 - Flux
 - Brass sponge
+- Pliers to strip and cut wires
 
 ## Components
 
-- [_**Seeed XIAO ESP32C3**_](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/): This is the brain of our project, it controls the LEDs and charges the battery. It has Wi-Fi and BLE so you will be able to remote control it
+- [_**Seeed XIAO ESP32C3**_](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/): This is the brain of our project, it controls the LEDs and charges the battery. It has WiFi and BLE so you will be able to remote control it
 - _**Battery**_: This could be a USB battery pack, a Li-Po pouch cell, an 18650, etc. This will power the whole project
 - _**WS2812b LED strip**_: This is the actual star of the show
 - _**Wires**_: We'll use these to solder together the cut up LED strip
+- _**Glue**_: preferably hot glue, you could also use Blu Tack. This will be used to keep our components in place.
 
 ## Start sketching!
 
@@ -27,11 +33,87 @@ One of the most important aspects when working with LEDs is how you diffuse them
 
 ## Choose your battery
 
-This mostly comes down to the size of your gadget. If your project is on the larger side, you may want to choose a USB power-bank, since they are easier to integrate into your project. On the other hand, if you want a small wearable you probably want to choose a smaller Li-Po pouch battery which takes up way less space than a power bank.
+This mostly comes down to the size of your gadget. If your project is on the larger side, you may want to choose a USB power-bank, since they are easier to integrate into your project. On the other hand, if you want a small wearable you probably want to choose a smaller Li-Po pouch battery which takes up way less space than a power bank, but requires you to solder the battery leads to the xiao.
+
+## Electronics
+
+![wiring diagram](wiring-diagram.webp)
+
+This is a really simple circuit, we have to solder the leads of the battery to the battery pads on the back of the XIAO, and solder the power outputs and a signal data pin of the XIAO to the LED strip. 
+
+The XIAO steps down the voltage of the battery to 3.3V, which is technically way lower than the 5V which the LED strip is rated for, but it still works great!
 
 ## Let's get designing!!
 
-You'll need some kind of CAD program for this step, I recommend FreeCAD, it's open source and works well on all platforms, but you could also use Onshape for an in browser experience, or Fusion for a more polished but locked down experience (get the student license for free). 
+You'll need some kind of CAD program for this step, I recommend FreeCAD, it's open source and works well on all platforms, but you could also use OnShape for an in browser experience, or Fusion for a more polished but locked down experience (get the student license for free). 
 
 This guide will use FreeCAD since it work on all platforms and I like it.
 
+This won't be a step-by-step guide on how to create your gadget, since there's no standard format for this kind of project. Instead i'll share some tips and tricks!
+
+## Mounting the XIAO
+
+For this special task we'll use a magical substance called _**GLUE**_. Hot glue is a great choice here, since it's quite easy to remove from the XIAO and 3D prints. If you don't have a got glue gun, you can use any other type of glue, but it will be harder to remove. If you don't have any glue on hand, we'll send you some! Blu Tack is another good option, this is really easy to remove, but doesn't keep stuff in place that well.
+
+This is my general way of designing a place for a XIAO in a gadget: 
+- The XIAO should be upside down, so we can access the battery charging pads on the bottom (the two rectangular ones). 
+- The gadget should have a slightly oversize cutout for the USB port of the XIAO
+- Preferably there is a wall behind the XIAO, so when a usb cable is plugged in the wall stops it from moving back
+
+You would put some glue below the XIAO to keep it in place. If you want you can try to make this a snap fit with the right back wall spacing and not use any glue at all, but that's kinda tricky.
+
+![xiao mount general view](image.png)
+![xiao mount side view](image_1.png)
+![xiao mount font view](image_2.png)
+
+To design this i first grabbed the `.step` model of the XIAO from the SEEED website and imported that into my FreeCAD project. Then, I created a new part in the `Part Design` workbench and created a `Sub-Shape Binder` of the XIAO inside my new part so I can reference it in my sketches. I based the whole model around the XIAO and mounted all the sketches to one of the faces of the XIAO or my geometry.
+
+I encourage you to come up with different mounting styles!
+
+## Mounting the LEDs
+
+The LED strip has a sticky backing on it which allows you to easily mount it in groves. Alternatively you could cut up the strip into individual LEDs, and making a custom pattern with them.
+
+You can also remove the backing, and expose pads on the bottom of the LED strip, this way you can revers mount them.
+
+![LED groove example](image_3.png)
+_Here is an example of the groves_
+
+![LED cut up example](image_4.png)
+_Here is an example of the cut up individual LEDs_
+
+## Mounting the Battery
+
+You should create a nice groove or pocket for your battery, so it doesn't float around in your design. In the picture below you can see a purple 18650 battery with a nice lil grove which in it can rest nicely
+
+![18650 in grove](image_7.png)
+
+For a pouch cell you can create something similar
+
+![lipo in groove](image_8.png)
+
+## Connecting the cut up strips
+
+You most likely want to have multiple LED strip segments connected together, you can do this by using some wires to solder the pads on one LED strip segments to another
+
+You will have to cut wires to the right length and then strip them to expose some copper that you can solder to.
+
+You have to pay attention to the arrows on the strip which indicate the direction of the strip. The arrows always have to point in the same direction across segments.
+
+![wires connecting segments](image_9.png)
+
+As you can see this is can get quite messy. But don't worry, we will hide this with some pretty a enclosure!
+
+## Hiding your mess
+
+You could design a snap fit cover, which doesn't need any mounting hardware, or design a cover with some screws and heat-set inserts. The snap fit is a bit harder to design, but you will have 0 screws visible. On the other hand, screws and heat-set inserts are a bit more robust, but much more expansive.
+
+I suggest you look into both, how to design with these concepts, and what your gadget needs.
+
+Don't let yourself be limited by the options I listed, you could use zip-ties, string, etc.
+
+## Putting code on your gadget
+
+We'll be using WLED which is a really nice firmware for ESP32s that allows you to control your gadget with a nice web UI or a mobile app
+
+[Here](https://kno.wled.ge/basics/getting-started/#quick-start-guide) is a nice quick start guide to set up everything
