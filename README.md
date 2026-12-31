@@ -1,9 +1,9 @@
 # LED Gadget Guide
 
-![Ping Pong Display](image_5.png)
+![Ping Pong Display](images/ping_pong_display.png)
 _Ping Pong Ball Display_
 
-![Arm Band](image_6.png)
+![Arm Band](images/arm_band.png)
 _LED matrix armband_
 
 In this guide, you will learn how to make a portable LED gadget. This could be a bracelet, a pendant, a backpack, a costume or any other form factor you want!
@@ -37,7 +37,7 @@ This mostly comes down to the size of your gadget. If your project is on the lar
 
 ## Electronics
 
-![wiring diagram](wiring-diagram.webp)
+![wiring diagram](images/wiring_diagram.webp)
 
 This is a really simple circuit: we have to solder the leads of the battery to the battery pads on the back of the XIAO, and solder the power outputs and a signal data pin of the XIAO to the LED strip. 
 
@@ -66,9 +66,9 @@ This is my general way of designing a place for a XIAO in a gadget:
 
 Put a dab of glue below the XIAO just to keep it in place. You can also skip the glue by spacing the back wall so the XIAO just snaps in, but this is kinda hard to do right on the first try.
 
-![XIAO mount general view](image.png)
-![XIAO mount side view](image_1.png)
-![XIAO mount front view](image_2.png)
+![XIAO mount general view](images/xiao_mount_general_view.png)
+![XIAO mount side view](images/xiao_mount_side_view.png)
+![XIAO mount front view](images/xiao_mount_front_view.png)
 
 To design this, I first grabbed the `.step` model of the XIAO from the [Seeed website](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#resources) and imported that into my FreeCAD project. Then, I created a new part in the `Part Design` workbench and created a `Sub-Shape Binder` of the XIAO inside my new part so I can reference it in my sketches.
 
@@ -80,21 +80,21 @@ The LED strip has a sticky backing which allows you to easily mount it in groove
 
 You can also remove the backing and expose the pads on the bottom of the LED strip. This way, you can reverse-mount them.
 
-![LED groove example](image_3.png)
+![LED groove example](images/led_groove_example.png)
 _Here is an example of the grooves_
 
-![LED cut up example](image_4.png)
+![LED cut up example](images/led_cut_up_example.png)
 _Here is an example of the cut-up, reverse-mounted individual LEDs_
 
 ## Mounting the Battery
 
 You should create a nice groove or pocket for your battery, so it doesn't float around in your design. In the picture below you can see a purple 18650 battery with a nice lil groove in which it can rest nicely.
 
-![18650 in groove](image_7.png)
+![18650 in groove](images/18650_in_groove.png)
 
 For a pouch cell, you can create something similar:
 
-![lipo in groove](image_8.png)
+![lipo in groove](images/lipo_in_groove.png)
 
 ## Connecting the cut-up strips
 
@@ -104,7 +104,7 @@ You will have to cut wires to the right length and then strip them to expose som
 
 You have to pay attention to the arrows on the strip, which indicate the direction of the data flowing through strip. The arrows always have to point in the same direction across segments and away from the XIAO.
 
-![wires connecting segments](image_9.png)
+![wires connecting segments](images/wires_connecting_segments.png)
 
 As you can see, this can get quite messy. But don't worry, we will hide this with a pretty enclosure!
 
